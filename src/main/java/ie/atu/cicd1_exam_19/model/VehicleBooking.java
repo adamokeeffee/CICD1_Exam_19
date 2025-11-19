@@ -6,7 +6,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Data @NoArgsConstructor @AllArgsConstructor @Builder
+//@Data @NoArgsConstructor @AllArgsConstructor @Builder
 public class VehicleBooking {
 
     @NotBlank (message = "This field cannot be left blank")
@@ -20,4 +20,43 @@ public class VehicleBooking {
 
     @Min(1) @Max(8)
     private int passengers;
+
+    public VehicleBooking(String driverName, String regNumber, String email, int passengers) {
+        this.driverName = driverName;
+        this.regNumber = regNumber;
+        this.email = email;
+        this.passengers = passengers;
+    }
+
+    public String getDriverName() {
+        return driverName;
+    }
+
+    public void setDriverName(String driverName) {
+        this.driverName = driverName;
+    }
+
+    public String getRegNumber() {
+        return regNumber;
+    }
+
+    public void setRegNumber(String regNumber) {
+        this.regNumber = regNumber;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public int getPassengers() {
+        return passengers;
+    }
+
+    public void setPassengers(int passengers) {
+        this.passengers = passengers;
+    }
 }
